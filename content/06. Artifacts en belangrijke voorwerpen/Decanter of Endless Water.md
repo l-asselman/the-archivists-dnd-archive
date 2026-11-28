@@ -1,3 +1,5 @@
+[[Kimiko Nakuma]] heeft de decanter of endless water 
+
 You can use an action to remove the stopper and speak one of three command dwords, whereupon an amout of fresh water or salt water (your choice) pours out of the flask. The water stops pouring out at the start of your next turn. Choose from the following options:
 
 Stream: produces 1 gallon of water

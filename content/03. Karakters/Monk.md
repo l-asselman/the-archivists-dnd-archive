@@ -1,0 +1,2 @@
+We weten nog niet hoe deze persoon heet, maar het is een reisgenoot van [[Bradford]], [[Sharwyn Hucrele]] en [[Talgen Hucrele]] naar de [[Sunless Citadel]]. 
+Zijn motivatie is niet bekend, hij lijkt wel hetzelfde gekleed als dat [[Kimiko Nakuma]] is. 
