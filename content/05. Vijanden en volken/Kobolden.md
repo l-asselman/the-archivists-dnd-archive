@@ -2,7 +2,7 @@
 
 Deze kobolden zijn later in de [[Sunless Citadel]] gekomen om draken te aanbidden. Ze willen de [[Goblins]] verjagen. 
 
-[[Meepo]] en [[Yusdrael]] kobolden die wij kennen. Yusdrael is de leider van de kobolden. 
+[[Meepo]] en [[Yusdrael]] zijn kobolden die wij kennen. Yusdrael is de leider van de kobolden. 
 Ze hadden een draak [[Calcryx]] maar die is gestolen door de goblins. 
 Aan ons is gevraagd om de draak terug te brengen. 
 ![[Pasted image 20261128180527.png]]

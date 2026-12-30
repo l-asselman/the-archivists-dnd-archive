@@ -1,3 +1,415 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* The Archivists: een donkere bibliotheek met een opengeslagen boek.
+   Lichte modus: de notitie staat op een bladzijde. Donkere modus: alles bij kaarslicht. */
+
+:root {
+  --ink: #1a1713;
+  --bone: #d8d2c4;
+  --eye: #e3ac35;
+  --hatch: repeating-linear-gradient(
+    91deg,
+    rgba(237, 232, 220, 0.035) 0 1px,
+    transparent 1px 5px,
+    rgba(0, 0, 0, 0.35) 5px 6px,
+    transparent 6px 13px
+  );
+}
+
+body {
+  background-color: #11100e;
+  background-image: var(--hatch);
+  background-attachment: fixed;
+}
+
+article,
+.page-listing,
+.popover-inner {
+  font-size: 1.14rem;
+  line-height: 1.62;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+/* De bladzijde */
+.page > #quartz-body {
+  column-gap: 2rem;
+
+  & .center {
+    position: relative;
+    box-sizing: border-box;
+    margin: 2.5rem 0;
+    padding: clamp(1.4rem, 4vw, 3.6rem) clamp(1.2rem, 4.5vw, 4rem);
+    background-color: #1b1915;
+    box-shadow:
+      6px 6px 0 #0a0908,
+      7px 7px 0 #4a4438,
+      12px 12px 0 #0a0908,
+      13px 13px 0 #37332c;
+
+    & > hr {
+      display: none;
+    }
+
+    & .page-header {
+      margin: 0;
+    }
+  }
+
+  & .sidebar.left,
+  & .sidebar.right {
+    padding-top: 3rem;
+  }
+}
+
+:root[saved-theme="light"] .page > #quartz-body .center {
+  --light: #d8d2c4;
+  --lightgray: #b3ab99;
+  --gray: #5e574a;
+  --darkgray: #27231d;
+  --dark: #1a1713;
+  --secondary: #6b4300;
+  --tertiary: #8a1f11;
+  --highlight: rgba(107, 67, 0, 0.1);
+  background-color: var(--bone);
+  color: var(--darkgray);
+  box-shadow:
+    6px 6px 0 #0a0908,
+    7px 7px 0 #8f8878,
+    12px 12px 0 #0a0908,
+    13px 13px 0 #5e574a;
+}
+
+.center .article-title {
+  margin: 0.4rem 0 0;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+
+.center .content-meta {
+  color: var(--gray);
+  margin-bottom: 1.6rem;
+}
+
+.breadcrumb-container {
+  margin-top: 0;
+}
+
+article h2 {
+  font-size: 2.2rem;
+}
+
+article h3 {
+  font-size: 1.7rem;
+}
+
+a.internal,
+a.external {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+article a.internal {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  line-height: inherit;
+
+  &:hover {
+    background-color: var(--highlight);
+  }
+
+  &:has(> img) {
+    text-decoration: none;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--eye);
+  outline-offset: 3px;
+}
+
+/* Sessieverhalen openen met een grote beginletter */
+body[data-slug^="01."]:not([data-slug$="/index"]) article .markdown-preview-view > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--headerFont);
+  font-weight: 700;
+  font-size: 5.1rem;
+  line-height: 0.78;
+  padding: 0.5rem 0.7rem 0 0;
+  color: var(--secondary);
+}
+
+/* Gedichten, brieven en opschriften */
+article blockquote {
+  margin: 2rem 0;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--gray);
+  outline: 1px solid var(--gray);
+  outline-offset: 4px;
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--dark);
+}
+
+article img {
+  border-radius: 0;
+  border: 1px solid var(--gray);
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+/* Lege notities */
+article:has(> .markdown-preview-view:empty):not(:has(+ .page-listing))::after {
+  content: "Not yet recorded.";
+  display: block;
+  padding: 3rem 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gray);
+}
+
+/* Mappen: een register */
+.page-listing > p {
+  color: var(--gray);
+}
+
+.page-listing .section-ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page-listing .section-li {
+  margin: 0;
+  border-top: 1px solid var(--lightgray);
+
+  & .section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.7rem 0;
+  }
+
+  & .desc {
+    order: -1;
+  }
+
+  & .desc > h3 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  & .desc > h3 > a {
+    text-decoration: none;
+    color: var(--dark);
+    background: none;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  & .meta {
+    margin: 0;
+    color: var(--gray);
+    opacity: 1;
+  }
+
+  & .tags {
+    display: none;
+  }
+}
+
+/* Zijkanten */
+.sidebar .page-title {
+  font-size: 2.9rem;
+  line-height: 0.95;
+
+  & a {
+    color: var(--dark);
+  }
+}
+
+.sidebar h2,
+.sidebar h3 {
+  font-size: 1.5rem;
+}
+
+.search > .search-button {
+  border-radius: 0;
+  border: 1px solid var(--gray);
+  background: #1b1915;
+}
+
+.explorer .folder-container div > button span,
+.explorer .folder-container div > a {
+  font-family: var(--headerFont);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+
+.explorer li > a {
+  opacity: 1;
+  color: var(--darkgray);
+
+  &:hover,
+  &.active {
+    color: var(--eye);
+  }
+}
+
+.graph > .graph-outer {
+  border-radius: 0;
+  border-color: var(--lightgray);
+  background: #0c0b0a;
+}
+
+footer {
+  opacity: 1;
+  color: var(--gray);
+}
+
+/* Voorkomt dat de pagina bij het openen naar beneden springt */
+.explorer li > a.active {
+  scroll-margin-top: 100vh;
+}
+
+/* Voorpagina */
+body[data-slug="index"] {
+  & .content-meta,
+  & .breadcrumb-container {
+    display: none;
+  }
+
+  & article img {
+    display: block;
+    width: 100%;
+    max-height: 640px;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border: 0;
+  }
+}
+
+.boekenplank {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  margin: 2.4rem 0 0.5rem;
+  border-bottom: 14px solid #0a0908;
+
+  & a.boek {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 4px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    background-color: #2a251e;
+    background-image: linear-gradient(
+      0deg,
+      transparent 14px,
+      #a4811f 14px 16px,
+      transparent 16px 22px,
+      #a4811f 22px 23px,
+      transparent 23px calc(100% - 23px),
+      #a4811f calc(100% - 23px) calc(100% - 22px),
+      transparent calc(100% - 22px) calc(100% - 16px),
+      #a4811f calc(100% - 16px) calc(100% - 14px),
+      transparent calc(100% - 14px)
+    );
+    color: #ede8dc;
+    font-family: var(--headerFont);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    line-height: 1.05;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.18s ease-out;
+
+    &:nth-of-type(2n) {
+      height: 300px;
+      background-color: #3b1712;
+    }
+
+    &:nth-of-type(3n) {
+      height: 352px;
+      background-color: #1d2a26;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: rotate(180deg) translateY(12px);
+      color: #ffd57a;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boekenplank a.boek {
+    transition: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .page > #quartz-body {
+    & .center {
+      margin: 0.5rem 0 2rem;
+      box-shadow: none !important;
+    }
+
+    & .sidebar.left {
+      padding-top: 1rem;
+    }
+  }
+
+  .sidebar .page-title {
+    font-size: 1.8rem;
+  }
+
+  .boekenplank {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 0;
+
+    & a.boek,
+    & a.boek:nth-of-type(n) {
+      flex: none;
+      width: 100%;
+      height: 58px;
+      padding: 0 34px;
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 1.4rem;
+      background-image: linear-gradient(
+        90deg,
+        transparent 14px,
+        #a4811f 14px 16px,
+        transparent 16px calc(100% - 16px),
+        #a4811f calc(100% - 16px) calc(100% - 14px),
+        transparent calc(100% - 14px)
+      );
+    }
+  }
+}

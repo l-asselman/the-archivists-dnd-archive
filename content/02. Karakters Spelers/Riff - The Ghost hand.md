@@ -1,2 +1,2 @@
-Thiefling bard lvl 3
-Vriendschap met [[Tobin]]
+Thiefling bard lvl 3 - School of whispers
+Vriendschap met [[Tobin Softbelly]]
