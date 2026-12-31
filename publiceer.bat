@@ -23,6 +23,14 @@ git status --porcelain > "%TEMP%\quartz_changes.txt"
 for %%A in ("%TEMP%\quartz_changes.txt") do if %%~zA==0 (
     echo Er zijn geen wijzigingen om te publiceren.
     del "%TEMP%\quartz_changes.txt" >nul 2>&1
+    echo.
+    echo Wijzigingen van GitHub ophalen...
+    git pull --rebase origin v5
+    if errorlevel 1 (
+        echo Ophalen is mislukt. Controleer je internetverbinding.
+    ) else (
+        echo Je notities in Obsidian zijn weer bijgewerkt.
+    )
     pause
     exit /b 0
 )
