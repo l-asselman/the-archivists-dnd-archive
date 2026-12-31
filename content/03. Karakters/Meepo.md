@@ -1,6 +1,7 @@
-Kobolt (blauw) man
+[[Kobolden|Kobolt]] (blauw) man
 Is in [[Sunless Citadel]]
-[[03. Karakters/Yusdrael]] is zijn leider 
-Onder zijn 'watch' is de draak gestolen door de goblins. 
+[[Yusdrael]] is zijn leider 
+Onder zijn 'watch' is de draak gestolen door de [[Goblins]]. 
 Gaat met ons mee om de draak terug te halen. 
 Meepo kan draconic
+Meepo is dood
