@@ -1,1 +1,1 @@
-Chief van de goblins
+Chief van de [[Goblins]]
