@@ -4,7 +4,7 @@ title: The Archivists
 
 Welkom in het archief.
 
-![[rigor-droom.png]]
+
 
 <nav class="boekenplank" aria-label="Boekenplank">
 <a class="boek" href="./01.-sessie-verhalen/">Sessieverhalen</a>
