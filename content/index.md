@@ -11,6 +11,6 @@ Welkom in het archief.
 <a class="boek" href="./02.-karakters-spelers/">De spelers</a>
 <a class="boek" href="./03.-karakters/">Karakters</a>
 <a class="boek" href="./04.-plaatsen-en-locaties/">Plaatsen</a>
-<a class="boek" href="./05.-vijanden,volken-en-deities/">Vijanden, volken en deities</a>
+<a class="boek" href="./05.-vijanden,-volken-en-deities/">Vijanden, volken en deities</a>
 <a class="boek" href="./06.-artifacts-en-belangrijke-voorwerpen/">Artefacten</a>
 </nav>
