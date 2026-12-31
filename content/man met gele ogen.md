@@ -1,1 +1,0 @@
-![[rigor-droom.png]]
